@@ -14,13 +14,13 @@ When testing your model, you can create a directory under custom-model/models, a
 
 Each model must contain a JSON file named model.json. A typical main JSON file looks like:
 
-```json
+```markdown
 {
 	"name": " ... ",
-	"version": " ... ",       // optional
-	"author": [ ... ],        // optional
-	"description": " ... ",   // optional
-	"url": " ... ",           // optional
+	"version": " ... ",
+	"author": [ ... ],
+	"description": " ... ",
+	"url": " ... ",
 	"skeleton": {
 		...
 	},
@@ -45,7 +45,7 @@ To provide compatibility with Vanilla Minecraft entity models as well as customi
 
 The problem is that the parameters of this skeleton are fixed, e.g. body height, leg length, etc. The skeleton system allows you to customize your biped skeleton:
 
-```json
+```markdown
 {
 	"skeleton": {
 		"type": "biped",
@@ -101,7 +101,7 @@ We recommend to use the Bedrock model type in BlockBench (Legacy Bedrock Model i
 
 After these steps, now you can export your model as a Bedrock entity model file. Put it in the same directory with your main JSON file, and add this model to the part section in your main JSON:
 
-```json
+```markdown
 "parts": [
 	{
 		"name": " ... ",
@@ -116,7 +116,7 @@ Where name is your entity model file name, and texture is your model texture fil
 
 Besides the entity model itself, there are also other stuffs being rendered along with the model, e.g. held items, armors, etc. These components behave just like model parts, so you can create your own attachment bones, to specify the animation of these components.
 
-```json
+```markdown
 "skeleton": {
 	...
 	"attachments": {
@@ -150,7 +150,7 @@ These attachment bones are generated automatically by default according to the s
 
 When rendering in first person perspective, only one side of your hand is rendered. This feature allows you to specify which bones are the hands of your model. The specified bones as well as all of their children hierarchically will be rendered in first person perspective.
 
-```json
+```markdown
 "skeleton": {
 	...
 	"left_arm": ["left_arm_c"],
@@ -162,7 +162,7 @@ The biped skeleton select built-in bones left_arm and right_arm as first person 
 
 #### Custom Entity Bounding Box and Eye Height
 
-```json
+```markdown
 {
 	"size": {
 		"standing": [0.6, 1.8],
@@ -195,7 +195,7 @@ Besides, some entities have different bounding box / eye height when they are ch
 
 Particle system is commonly used in modern 3D games. This mod provides various parameters for particle emitters for you to customize special effects.
 
-```json
+```markdown
 {
 	"name": " ... ",
 	"parent": " ... ",
@@ -271,7 +271,7 @@ The first function will only be invoked once when the model is applied on an ent
 
 You can access some properties of the entity or the model through the two parameters. For example, you can create a blink animation by several lines of JavaScript:
 
-```json
+```javascript
 var blink;
 
 function init(entity, model) {
@@ -289,7 +289,7 @@ This script makes the bone blink to be visible for 5 game ticks per 3 seconds. A
 
 By default, bones will move along with their parents like rigid bodies. With physics feature, you can let some bones to move "softly", like scarfs or hairs. This is done by physicalizing bones in the init function:
 
-```json
+```javascript
 function init(entity, model) {
 	model.getBone("scarf_left_1").physicalize(0, 5, 0.5, 0, 0);
 	model.getBone("scarf_left_2").physicalize(0, 5, 0.8, 0, 0);
