@@ -110,7 +110,7 @@ After these steps, now you can export your model as a Bedrock entity model file.
 ]
 ```
 
-Where name is your entity model file name, and texture is your model texture file name, without suffix. You can have different parts of your model in different files. Note that you can only assign one texture for one model file. If multiple textures are needed, you must put model parts with different textures in different files.
+Where name is your entity model file name, and texture is your model texture file name, without file extension. You can have different parts of your model in different files. Note that you can only assign one texture for one model file. If multiple textures are needed, you must put model parts with different textures in different files.
 
 #### Creating Model Attachments
 
