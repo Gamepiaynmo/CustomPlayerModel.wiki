@@ -199,22 +199,26 @@ function isVisible(): boolean
 function setPositionX(value: number): void
 function setPositionY(value: number): void
 function setPositionZ(value: number): void
+function setPosition(x: number, y: number, z: number): void
 // Set bone position.
 
 function setRotationX(value: number): void
 function setRotationY(value: number): void
 function setRotationZ(value: number): void
+function setRotation(x: number, y: number, z: number): void
 // Set bone rotation.
 
 function setScaleX(value: number): void
 function setScaleY(value: number): void
 function setScaleZ(value: number): void
+function setScale(x: number, y: number, z: number): void
 // Set bone scale.
 
 function setColorR(value: number): void
 function setColorG(value: number): void
 function setColorB(value: number): void
 function setColorA(value: number): void
+function setColor(r: number, g: number, b: number, a: number): void
 // Set bone color.
 
 function setVisible(value: boolean): void
