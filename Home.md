@@ -16,6 +16,14 @@ Download the mod jar file and put it in the "mods" directory under your Minecraf
 
 Each model is a .zip file. Model files should be put in "custom-model/models" directory under your Minecraft main directory. If this directory does not exist, create one yourself or launch the game to create it automatically.
 
+#### Features
+
+Custom models are applicable on players and mobs. There are currently 3 ways to apply a model:
+
+* Press the model selection gui (Ctrl+M by default) and click model entries, and use the slider to adjust scale.
+* Use the select command e.g. /cpm select <model_id> @e[type=cow]. Where <model_id> is acquired by right-clicking in the model selection gui. Use the scale command e.g. /cpm scale 0.5 @p to adjust scale. Use the clear command e.g. /cpm clear @a to clear applied models.
+* Use the transformation item (creative only). Get the transformation wand in the creative inventory, right-click in the model selection gui while holding the wand will copy model id into the wand. Right-clicking entities with this wand to apply models. This will also copy the current scale.
+
 #### FAQ
 
 **I want some new features / find some bugs!**

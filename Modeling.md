@@ -160,6 +160,19 @@ When rendering in first person perspective, only one side of your hand is render
 
 The biped skeleton select built-in bones left_arm and right_arm as first person rendering bones by default. You can specify your own bones by declaring these properties yourself.
 
+#### Custom Eye Position
+
+The eye position, which affects the camera position, can be set to bind to a specified bone.
+
+```plain
+"skeleton": {
+	...
+	"eye_position": "eye"
+}
+```
+
+This only affect the camera position, and does not affect camera orientation.
+
 #### Custom Entity Bounding Box and Eye Height
 
 ```plain

@@ -7,11 +7,13 @@ All functions except those in the Model interface that have return values will n
 #### The Entity Interface
 
 ```javascript
-function getLimbSwing(): number
-// Get limb swing progress.
+function getLimbSwing(): number    // deprecated
+function getAnimPosition(): number
+// Get animation position.
 
-function getLimbSwingAmount(): number
-// Get limb swing maximum angle.
+function getLimbSwingAmount(): number    // deprecated
+function getAnimSpeed(): number
+// Get animation speed.
 
 function getAge(): number
 // Get ticks count since entity spawn.
@@ -98,7 +100,7 @@ function isOnGround(): boolean
 function isRiding(): boolean
 // Is current entity riding another entity.
 
-function isSneaking(): boolean
+function isSneaking(): boolean    // deprecated
 function isCrouching(): boolean
 // Is entity crouching.
 
