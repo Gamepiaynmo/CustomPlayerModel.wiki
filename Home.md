@@ -24,6 +24,8 @@ Custom models are applicable on players and mobs. There are currently 3 ways to 
 * Use the select command e.g. /cpm select <model_id> @e[type=cow]. Where <model_id> is acquired by right-clicking in the model selection gui. Use the scale command e.g. /cpm scale 0.5 @p to adjust scale. Use the clear command e.g. /cpm clear @a to clear applied models.
 * Use the transformation item (creative only). Get the transformation wand in the creative inventory, right-click in the model selection gui while holding the wand will copy model id into the wand. Right-clicking entities with this wand to apply models. This will also copy the current scale.
 
+Some example models can be found at [Github](https://github.com/Gamepiaynmo/CustomPlayerModel/tree/main/examples) for reference.
+
 #### FAQ
 
 **I want some new features / find some bugs!**
