@@ -1,6 +1,70 @@
-## Documentation
+## Animation
 
 This section is the documentation of the animation scripting system.
+
+#### Custom Animation
+
+The mod uses JavaScript as animation scripting language. The reason for choosing it is that nashorn JavaScript engine is built-in in Java 8. It is efficient, and also more capable of complex calculations comparing to expressions.
+
+This tutorial will not talk about learning JavaScript. You can find various learning resources on the Internet.
+
+The script file must be named animation.js and be put in the same directory as main JSON file. There are 3 functions to be implemented in the animation script file:
+
+```javascript
+function init(entity, model) {}
+function update(entity, model) {}
+function tick(entity, model) {}
+```
+
+The first function will only be invoked once when the model is applied on an entity. The second function will be invoked every frame, while the third function will be invoked every game tick.
+
+You can access some properties of the entity or the model through the two parameters. For example, you can create a blink animation by several lines of JavaScript:
+
+```javascript
+var blink;
+
+function init(entity, model) {
+	blink = model.getBone("blink");
+}
+
+function tick(entity, model) {
+	blink.setVisible(entity.getAge() % 60 < 5);
+}
+```
+
+This script makes the bone blink to be visible for 5 game ticks per 3 seconds. It is recommended to get all referenced bone instances in init function, and access them in tick or update. This can reduce computation consumption. A comprehensive documentation of the entity and model interface is in the next section.
+
+#### Physics Animation
+
+By default, bones will move along with their parents like rigid bodies. With physics feature, you can let some bones to move "softly", like scarfs or hairs. This is done by physicalizing bones in the init function:
+
+```javascript
+function init(entity, model) {
+	model.getBone("scarf_left_1").physicalize(0, 5, 0.5, 0, 0);
+	model.getBone("scarf_left_2").physicalize(0, 5, 0.8, 0, 0);
+	model.getBone("scarf_left_3").physicalize(0, 5, 0.8, 0, 0);
+
+	model.getBone("scarf_right_1").physicalize(0, 5, 0.5, 0, 0);
+	model.getBone("scarf_right_2").physicalize(0, 5, 0.8, 0, 0);
+	model.getBone("scarf_right_3").physicalize(0, 5, 0.8, 0, 0);
+}
+```
+
+Note that once a bone is physicalized, it cannot be undone. The physicalize function takes 5 parameters:
+
+* elasticity: ≥ 0, strength of the force applied when parent bone moves, pointing to movement direction.
+* stiffness: ≥ 0, strength of the force applied constantly to recover the initial direction relative to the parent bone.
+* damping: ≥ 0, < 1, multiplies to the velocity of current bone every game tick to simulate damping.
+* friction: ≥ 0, strength of the force applied in the opposite direction of the velocity of player entity.
+* gravity: strength of the gravity (or buoyancy for negative values).
+
+When making physics animations, be sure that the +Z axis (the blue axis in BlockBench) of the physicalized bone is pointed to the bone's desired direction:
+
+![physics](D:\GPIAY\MineCraft\ModMake\CustomPlayerModel.wiki\assets\physics1.png)
+
+![physics](D:\GPIAY\MineCraft\ModMake\CustomPlayerModel.wiki\assets\physics2.png)
+
+#### Scripting Documentation
 
 All functions except those in the Model interface that have return values will not return undefined or null. When the required item / effect does not exist, an empty instance will be returned. You can invoke isEmpty() on them to check if they are empty or not.
 
@@ -214,6 +278,7 @@ function setScaleX(value: number): void
 function setScaleY(value: number): void
 function setScaleZ(value: number): void
 function setScale(x: number, y: number, z: number): void
+function setScale(value: number): void
 // Set bone scale.
 
 function setColorR(value: number): void

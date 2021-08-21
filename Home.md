@@ -14,7 +14,7 @@ Note: Although this mod is named Custom "Player" Model, it also allows you to ap
 
 Download the mod jar file and put it in the "mods" directory under your Minecraft main directory. When ingame, press Ctrl+M to open the model selection gui.
 
-Each model is a .zip file. Model files should be put in "custom-model/models" directory under your Minecraft main directory. If this directory does not exist, create one yourself or launch the game to create it automatically.
+Each model is a .zip file. Model files should be put in "custom-model/models" directory under your Minecraft main directory. If this directory does not exist, create one yourself or launch the game once to create it automatically.
 
 #### Features
 
@@ -32,9 +32,13 @@ Some example models can be found at [Github](https://github.com/Gamepiaynmo/Cust
 
 You can rise new issues at [github issue tracker](https://github.com/Gamepiaynmo/CustomPlayerModel/issues). Or you can contact me at [Custom Player Model Discord](https://discord.gg/uVT39n5).
 
+**What's the difference between models in directories and zip files?**
+
+Models in directories are **Client Only** and only for testing. These models are shown yellow in the model selection gui. Other players will not be able to see your model in a server.
+
 **Is this mod client side or server side?**
 
-I would say both. You can have this only at client side so that only yourself can see custom models. Or you can have a modded server which enables every player with this mod to see the models.
+You can have this only at client side so that only yourself can see custom models. Or you can have a modded server which enables every player with this mod to see the models. The server will not prevent you from logging in with/without this mod.
 
 #### Acknowledgements
 

@@ -10,6 +10,10 @@ The main part of the model data (bones and boxes) are stored in Minecraft Bedroc
 
 When testing your model, you can create a directory under custom-model/models, and put all of your main JSON file, model files, textures and animation file in it. The mod will regard this directory as a .zip file for convenience. When the model files on your hard disk change, the mod will reload it automatically. This kind of models are highlighted by yellow color in model selection gui, and can only be selected in single-player worlds.
 
+There are two types of models: **Model** and **Accessory**. A model will directly replace the original entity model in the game, and only one model could be select at the same time. An accessory is a independent model part that can be attached as complements to models (e.g. a hat, a sword, a backpack, etc), and are intended to be well-suited to any well-organized models. Multiple accessories can be attached at the same time, but require a model to be selected first.
+
+Some example models can be found at [Here](https://github.com/Gamepiaynmo/CustomPlayerModel/tree/main/examples) for reference.
+
 #### The Main JSON
 
 Each model must contain a JSON file named model.json. A typical main JSON file looks like:
@@ -266,66 +270,39 @@ You can attach item models to bones.
 - item: The item that you want to attach. Use item string constants like apple, diamond_sword, etc.
 - enchanted: Whether the item is enchanted or not.
 
-#### Custom Animation
+#### Debugging
 
-The mod uses JavaScript as animation scripting language. The reason for choosing it is that nashorn JavaScript engine is built-in in Java 8. It is efficient, and also more capable of complex calculations comparing to expressions.
+Models in directories are client only and only available in a integrated server (i.e. single player). They are said to be in **Editing Mode**. By selecting these yellow-colored models in the model selection gui, the models are only applied on client side, and are automatically reloaded when file changes are made in this directory. 
 
-This tutorial will not talk about learning JavaScript. You can find various learning resources on the Internet.
+When debugging JavaScript animations, it is recommended to open the game console (It is available in many minecraft launchers i.e. MultiMC. If your launcher does not support it, you can open the latest.log file to see console outputs). the **print()** function is available in JavaScript to print values of variables to the game console. Also, when your script encounters an error, it will be printed to game console but not ingame chat gui.
 
-The script file must be named animation.js and be put in the same directory as main JSON file. There are 3 functions to be implemented in the animation script file:
+### Accessories
 
-```javascript
-function init(entity, model) {}
-function update(entity, model) {}
-function tick(entity, model) {}
-```
+The file format of accessory models are similar:
 
-The first function will only be invoked once when the model is applied on an entity. The second function will be invoked every frame, while the third function will be invoked every game tick.
-
-You can access some properties of the entity or the model through the two parameters. For example, you can create a blink animation by several lines of JavaScript:
-
-```javascript
-var blink;
-
-function init(entity, model) {
-	blink = model.getBone("blink");
-}
-
-function tick(entity, model) {
-	blink.setVisible(entity.getAge() % 60 < 5);
+```plain
+{
+	"name": " ... ",
+	"version": " ... ",
+	"author": [ ... ],
+	"description": " ... ",
+	"url": " ... ",
+	"accessory": true,    // This line states that it is an accessory model.
+	"parts": [
+		...
+	],
+	"addons": {
+		"<bone name>": "<attachment name>",
+	}
 }
 ```
 
-This script makes the bone blink to be visible for 5 game ticks per 3 seconds. It is recommended to get all referenced bone instances in init function, and access them in tick or update. This can reduce computation consumption. A comprehensive documentation of the entity and model interface is in the next section.
+To make accessories compatible with all custom models, root bones in an accessory model are only able to be binded to model attachments (i.e. helmet, chestplate, boots etc. See the previous attachment section for a complete list of attachments). For example a hat model with one root bone named "hat", then the following json
 
-#### Physics Animation
-
-By default, bones will move along with their parents like rigid bodies. With physics feature, you can let some bones to move "softly", like scarfs or hairs. This is done by physicalizing bones in the init function:
-
-```javascript
-function init(entity, model) {
-	model.getBone("scarf_left_1").physicalize(0, 5, 0.5, 0, 0);
-	model.getBone("scarf_left_2").physicalize(0, 5, 0.8, 0, 0);
-	model.getBone("scarf_left_3").physicalize(0, 5, 0.8, 0, 0);
-
-	model.getBone("scarf_right_1").physicalize(0, 5, 0.5, 0, 0);
-	model.getBone("scarf_right_2").physicalize(0, 5, 0.8, 0, 0);
-	model.getBone("scarf_right_3").physicalize(0, 5, 0.8, 0, 0);
+```plain
+"addons": {
+	"hat": "helmet",
 }
 ```
 
-Note that once a bone is physicalized, it cannot be undone. The physicalize function takes 5 parameters:
-
-* elasticity: ≥ 0, strength of the force applied when parent bone moves, pointing to movement direction.
-* stiffness: ≥ 0, strength of the force applied constantly to recover the initial direction relative to the parent bone.
-* damping: ≥ 0, < 1, multiplies to the velocity of current bone every game tick to simulate damping.
-* friction: ≥ 0, strength of the force applied in the opposite direction of the velocity of player entity.
-* gravity: strength of the gravity (or buoyancy for negative values).
-
-When making physics animations, be sure that the +Z axis (the blue axis in BlockBench) of the physicalized bone is pointed to the bone's desired direction:
-
-![physics](assets/physics1.png)
-
-
-
-![physics](assets/physics2.png)
+will bind the "hat" bone to the bone for attachment "helmet", i.e. change its parent bone to the attachment "helmet" and follow its position / orientation / scale / visibility. 
